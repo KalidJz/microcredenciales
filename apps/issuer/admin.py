@@ -326,6 +326,8 @@ class IssuerAdmin(DjangoObjectActions, ModelAdmin):
 
         instance = kwargs["obj"]
         form_instance = context['adminform'].form
+        if instance is None:
+            return super().render_change_form(request, context, *args, **kwargs)
         try:
             form_instance.fields['quota_badge_create'].widget.attrs['placeholder'] = instance.get_max_quota('BADGE_CREATE')
             form_instance.fields['quota_badge_create'].help_text = help_text_int_fn('BADGE_CREATE')
@@ -386,6 +388,10 @@ class BinaryMultipleChoiceField(forms.MultipleChoiceField):
             return sum(map(int, value))
 
     def prepare_value(self, value):
+        if value is None:
+            return []
+        if isinstance(value, list):
+            return value
         binary = bin(value)[:1:-1]
         ret = [pow(int(x) * 2, i) for i, x in enumerate(binary) if int(x)]
         return ret
@@ -644,7 +650,7 @@ class BadgeInstanceAdmin(DjangoObjectActions, ModelAdmin):
     badge_image.allow_tags = True
 
     def has_add_permission(self, request):
-        return False
+        return True
 
     def redirect_badgeclass(self, request, obj):
         return HttpResponseRedirect(

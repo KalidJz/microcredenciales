@@ -1,0 +1,10 @@
+﻿FROM microcredenciales1-api:latest
+WORKDIR /badgr_server
+COPY apps/ /badgr_server/apps/
+COPY manage.py /badgr_server/manage.py
+COPY openbadges/ /badgr_server/openbadges/
+COPY openbadges_bakery/ /badgr_server/openbadges_bakery/
+COPY .docker/etc/settings_local.dev.py /badgr_server/apps/mainsite/settings_local.py
+ENV PYTHONPATH=/badgr_server/apps
+ENV DJANGO_SETTINGS_MODULE=mainsite.settings_local
+CMD ["/bin/sh", "-c", "python /badgr_server/manage.py migrate && python /badgr_server/manage.py dist && python /badgr_server/manage.py collectstatic --noinput && exec python /badgr_server/manage.py runserver 0.0.0.0:8000"]

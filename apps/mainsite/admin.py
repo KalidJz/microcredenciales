@@ -339,3 +339,11 @@ badgr_admin.register(AltchaChallenge, AltchaAdmin)
 
 # register admin views from lti_tool library on our admin backend
 badgr_admin.register(LtiRegistration, LtiRegistrationAdmin)
+
+
+# --- PARCHE PARA EVITAR TYPEERROR AL CREAR TOKENS EN ADMIN ---
+try:
+    from oauth2_provider.models import AccessToken
+    AccessToken.__str__ = lambda self: str(getattr(self, 'token', 'Token Generado'))
+except Exception as e:
+    pass
