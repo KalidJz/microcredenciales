@@ -134,7 +134,7 @@ sqlparse==0.5.3
 svg2rlg==0.3
 svglib==1.5.1
 tinycss==0.4
-tinycss2==1.4.0
+tinycss2==1.5.1
 tomli==2.2.1
 tox==4.28.0
 tox-uv==1.26.2
