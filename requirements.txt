@@ -42,7 +42,7 @@ django-celery-results==2.6.0
 django-cors-headers==4.9.0
 django-dbbackup==5.0.1
 django-filter==23.5
-django-lti==0.5.1
+django-lti==0.10.0
 django-markdownify==0.1.0
 django-mjml==1.4
 django-mock-queries==2.1.5
